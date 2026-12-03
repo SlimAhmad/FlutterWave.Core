@@ -32,7 +32,8 @@ namespace FlutterWave.Core.Tests.Acceptance.Clients.TransactionsClient
             this.wireMockServer.Given(
                 Request.Create()
                 .UsingGet()
-                    .WithPath($"/v3/transactions/{inputTransactionReference}/verify")
+                    .WithPath("/v3/transactions/verify_by_reference")
+                    .WithParam("tx_ref", inputTransactionReference)
                     .WithHeader("Authorization", $"Bearer {this.apiKey}"))
                 .RespondWith(
                     Response.Create()

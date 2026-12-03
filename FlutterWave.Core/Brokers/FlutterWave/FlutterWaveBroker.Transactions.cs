@@ -1,4 +1,5 @@
 ﻿using FlutterWave.Core.Models.Services.Foundations.ExternalFlutterWave.ExternalTransactions;
+using System;
 using System.Threading.Tasks;
 
 namespace FlutterWave.Core
@@ -56,7 +57,7 @@ namespace FlutterWave.Core
             string transactionReference)
         {
             return await GetAsync<ExternalVerifyTransactionResponse>(
-            relativeUrl: $"v3/transactions/{transactionReference}/verify");
+            relativeUrl: $"v3/transactions/verify_by_reference?tx_ref={Uri.EscapeDataString(transactionReference)}");
         }
 
         public async ValueTask<ExternalResendTransactionWebhookResponse> PostResendTransactionWebhookAsync(

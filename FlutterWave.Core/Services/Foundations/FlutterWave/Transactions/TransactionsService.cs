@@ -342,27 +342,31 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.TransactionsService
                         Status = externalVerifyTransactionResponse.Data.Status,
                         AppFee = externalVerifyTransactionResponse.Data.AppFee,
                         AuthModel = externalVerifyTransactionResponse.Data.AuthModel,
-                        Card = new VerifyTransactionResponse.VerifyTransactionCardModel
-                        {
-                            Country = externalVerifyTransactionResponse.Data.Card.Country,
-                            Expiry = externalVerifyTransactionResponse.Data.Card.Expiry,
-                            First6digits = externalVerifyTransactionResponse.Data.Card.First6digits,
-                            Issuer = externalVerifyTransactionResponse.Data.Card.Issuer,
-                            Last4digits = externalVerifyTransactionResponse.Data.Card.Last4digits,
-                            Token = externalVerifyTransactionResponse.Data.Card.Token,
-                            Type = externalVerifyTransactionResponse.Data.Card.Type
-                        },
+                        Card = externalVerifyTransactionResponse.Data.Card is null
+                            ? null
+                            : new VerifyTransactionResponse.VerifyTransactionCardModel
+                            {
+                                Country = externalVerifyTransactionResponse.Data.Card.Country,
+                                Expiry = externalVerifyTransactionResponse.Data.Card.Expiry,
+                                First6digits = externalVerifyTransactionResponse.Data.Card.First6digits,
+                                Issuer = externalVerifyTransactionResponse.Data.Card.Issuer,
+                                Last4digits = externalVerifyTransactionResponse.Data.Card.Last4digits,
+                                Token = externalVerifyTransactionResponse.Data.Card.Token,
+                                Type = externalVerifyTransactionResponse.Data.Card.Type
+                            },
                         ChargedAmount = externalVerifyTransactionResponse.Data.ChargedAmount,
                         CreatedAt = externalVerifyTransactionResponse.Data.CreatedAt,
                         Currency = externalVerifyTransactionResponse.Data.Currency,
-                        Customer = new VerifyTransactionResponse.VerifyTransactionCustomerModel
-                        {
-                            CreatedAt = externalVerifyTransactionResponse.Data.Customer.CreatedAt,
-                            Email = externalVerifyTransactionResponse.Data.Customer.Email,
-                            Id = externalVerifyTransactionResponse.Data.Customer.Id,
-                            Name = externalVerifyTransactionResponse.Data.Customer.Name,
-                            PhoneNumber = externalVerifyTransactionResponse.Data.Customer.PhoneNumber
-                        },
+                        Customer = externalVerifyTransactionResponse.Data.Customer is null
+                            ? null
+                            : new VerifyTransactionResponse.VerifyTransactionCustomerModel
+                            {
+                                CreatedAt = externalVerifyTransactionResponse.Data.Customer.CreatedAt,
+                                Email = externalVerifyTransactionResponse.Data.Customer.Email,
+                                Id = externalVerifyTransactionResponse.Data.Customer.Id,
+                                Name = externalVerifyTransactionResponse.Data.Customer.Name,
+                                PhoneNumber = externalVerifyTransactionResponse.Data.Customer.PhoneNumber
+                            },
                         DeviceFingerprint = externalVerifyTransactionResponse.Data.DeviceFingerprint,
                         FlwRef = externalVerifyTransactionResponse.Data.FlwRef,
                         Id = externalVerifyTransactionResponse.Data.Id,
