@@ -64,7 +64,7 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.TransfersService
             ValidateTransferRates(amount);
             ValidateTransferRates(sourceCurrency);
             ExternalTransferRatesResponse externalRetryRatesResponse = await flutterWaveBroker.GetTransferRatesAsync(
-                destinationCurrency, (int)amount, sourceCurrency);
+                destinationCurrency, amount, sourceCurrency);
             return ConvertToTransfersResponse(externalRetryRatesResponse);
         });
 
