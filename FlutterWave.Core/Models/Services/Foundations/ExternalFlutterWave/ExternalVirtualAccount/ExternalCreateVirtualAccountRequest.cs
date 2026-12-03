@@ -27,5 +27,8 @@ namespace FlutterWave.Core.Models.Services.Foundations.ExternalFlutterWave.Exter
 
         [JsonProperty("narration")]
         public string Narration { get; set; }
+
+        [JsonProperty("currency")]
+        public string Currency { get; set; }
     }
 }
