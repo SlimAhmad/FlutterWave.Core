@@ -17,7 +17,7 @@ namespace FlutterWave.Core.Tests.Unit.Services.Foundations.Transfers
             // given 
             string inputCurrency = GetRandomString();
             string inputDestinationCurrency = GetRandomString();
-            int inputAmount = GetRandomNumber();
+            decimal inputAmount = GetRandomFractionalAmount();
 
             dynamic createRandomTransferRatesProperties =
                      CreateRandomTransferRatesProperties();

@@ -10,7 +10,7 @@ namespace FlutterWave.Core.Tests.Integration.API.Transfers
             // given
             string destinationCurrency = "yuyutr";
             string sourceCurrency = "yuyutr";
-            int amount = 2345;
+            decimal amount = 2345.67m;
 
 
             // when

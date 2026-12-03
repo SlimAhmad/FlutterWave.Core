@@ -57,7 +57,7 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.TransfersService
             return ConvertToTransfersResponse(externalTransferResponse);
         });
 
-        public ValueTask<TransferRates> GetTransferRatesAsync(string destinationCurrency, int amount, string sourceCurrency) =>
+        public ValueTask<TransferRates> GetTransferRatesAsync(string destinationCurrency, decimal amount, string sourceCurrency) =>
         TryCatch(async () =>
         {
             ValidateTransferRates(destinationCurrency);

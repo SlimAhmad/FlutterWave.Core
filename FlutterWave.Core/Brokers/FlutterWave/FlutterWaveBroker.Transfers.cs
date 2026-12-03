@@ -1,4 +1,5 @@
 ﻿using FlutterWave.Core.Models.Services.Foundations.ExternalFlutterWave.ExternalTransfers;
+using System.Globalization;
 using System.Threading.Tasks;
 
 namespace FlutterWave.Core
@@ -12,10 +13,10 @@ namespace FlutterWave.Core
         }
 
         public async ValueTask<ExternalTransferRatesResponse> GetTransferRatesAsync(
-            string destinationCurrency, int amount, string sourceCurrency)
+            string destinationCurrency, decimal amount, string sourceCurrency)
         {
             return await GetAsync<ExternalTransferRatesResponse>(
-            relativeUrl: $"v3/transfers/rates?amount={amount}&destination_currency={destinationCurrency}&source_currency={sourceCurrency}");
+            relativeUrl: $"v3/transfers/rates?amount={amount.ToString(CultureInfo.InvariantCulture)}&destination_currency={destinationCurrency}&source_currency={sourceCurrency}");
         }
 
         public async ValueTask<ExternalTransferFeesResponse> GetAllTransferFeesAsync(

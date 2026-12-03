@@ -39,6 +39,9 @@ namespace FlutterWave.Core.Tests.Acceptance.Clients.TransfersClient
         private static int GetRandomNumber() =>
          new IntRange(min: 2, max: 10).GetValue();
 
+        private static decimal GetRandomFractionalAmount() =>
+            GetRandomNumber() + (new IntRange(min: 1, max: 99).GetValue() / 100m);
+
         private ExternalInitiateTransferRequest ConvertInitiateTransfersRequest(InitiateTransfers initiateTransferRequest)
         {
             return new ExternalInitiateTransferRequest

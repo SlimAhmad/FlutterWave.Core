@@ -117,7 +117,7 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.TransfersService
         private static void ValidateTransferRates(string transfer) =>
         Validate((Rule: IsInvalid(transfer), Parameter: nameof(TransferRates)));
 
-        private static void ValidateTransferRates(int transfer) =>
+        private static void ValidateTransferRates(decimal transfer) =>
         Validate((Rule: IsInvalid(transfer), Parameter: nameof(TransferRates)));
 
         private static void Validate(params (dynamic Rule, string Parameter)[] validations)
