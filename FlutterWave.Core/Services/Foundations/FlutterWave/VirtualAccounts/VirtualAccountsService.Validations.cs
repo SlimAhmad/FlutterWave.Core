@@ -19,7 +19,7 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.VirtualAccountsServi
                 (Rule: IsInvalid(virtualAccounts.Request.PhoneNumber), Parameter: nameof(CreateVirtualAccountRequest.PhoneNumber)),
                 (Rule: IsInvalid(virtualAccounts.Request.TxRef), Parameter: nameof(CreateVirtualAccountRequest.TxRef)),
                 (Rule: IsInvalid(virtualAccounts.Request.Email), Parameter: nameof(CreateVirtualAccountRequest.Email)),
-                (Rule: IsInvalid(virtualAccounts.Request.Bvn), Parameter: nameof(CreateVirtualAccountRequest.Bvn)),
+                (Rule: IsInvalidBvn(virtualAccounts.Request.Bvn, virtualAccounts.Request.Currency), Parameter: nameof(CreateVirtualAccountRequest.Bvn)),
                 (Rule: IsInvalid(virtualAccounts.Request.LastName), Parameter: nameof(CreateVirtualAccountRequest.LastName)),
                 (Rule: IsInvalid(virtualAccounts.Request.FirstName), Parameter: nameof(CreateVirtualAccountRequest.FirstName)),
                 (Rule: IsInvalid(virtualAccounts.Request.Narration), Parameter: nameof(CreateVirtualAccountRequest.Narration))
@@ -146,6 +146,17 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.VirtualAccountsServi
         private static dynamic IsInvalid(string text) => new
         {
             Condition = String.IsNullOrWhiteSpace(text),
+            Message = "Value is required"
+        };
+
+        // A BVN is Nigerian. FlutterWave creates an NGN account when no currency is sent,
+        // so only NGN (or no currency) accounts need one.
+        private static dynamic IsInvalidBvn(string bvn, string currency) => new
+        {
+            Condition = String.IsNullOrWhiteSpace(bvn)
+                && (String.IsNullOrWhiteSpace(currency)
+                    || String.Equals(currency, "NGN", StringComparison.OrdinalIgnoreCase)),
+
             Message = "Value is required"
         };
         private static dynamic IsInvalid(double number) => new
