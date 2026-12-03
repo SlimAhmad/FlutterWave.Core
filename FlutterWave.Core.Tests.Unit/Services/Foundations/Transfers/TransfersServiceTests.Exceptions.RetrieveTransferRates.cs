@@ -17,7 +17,7 @@ namespace FlutterWave.Core.Tests.Unit.Services.Foundations.Transfers
             // given
             string inputDestinationCurrency = GetRandomString();
             string inputSourceCurrency = GetRandomString();
-            int inputAmount = GetRandomNumber();
+            decimal inputAmount = GetRandomFractionalAmount();
 
 
 
@@ -65,7 +65,7 @@ namespace FlutterWave.Core.Tests.Unit.Services.Foundations.Transfers
             // given
             string inputDestinationCurrency = GetRandomString();
             string inputSourceCurrency = GetRandomString();
-            int inputAmount = GetRandomNumber();
+            decimal inputAmount = GetRandomFractionalAmount();
 
 
 
@@ -106,7 +106,7 @@ namespace FlutterWave.Core.Tests.Unit.Services.Foundations.Transfers
             // given
             string inputDestinationCurrency = GetRandomString();
             string inputSourceCurrency = GetRandomString();
-            int inputAmount = GetRandomNumber();
+            decimal inputAmount = GetRandomFractionalAmount();
 
 
 
@@ -152,7 +152,7 @@ namespace FlutterWave.Core.Tests.Unit.Services.Foundations.Transfers
             // given
             string inputDestinationCurrency = GetRandomString();
             string inputSourceCurrency = GetRandomString();
-            int inputAmount = GetRandomNumber();
+            decimal inputAmount = GetRandomFractionalAmount();
 
 
 
@@ -198,7 +198,7 @@ namespace FlutterWave.Core.Tests.Unit.Services.Foundations.Transfers
             // given
             string inputDestinationCurrency = GetRandomString();
             string inputSourceCurrency = GetRandomString();
-            int inputAmount = GetRandomNumber();
+            decimal inputAmount = GetRandomFractionalAmount();
 
 
 
@@ -243,7 +243,7 @@ namespace FlutterWave.Core.Tests.Unit.Services.Foundations.Transfers
             // given
             string inputDestinationCurrency = GetRandomString();
             string inputSourceCurrency = GetRandomString();
-            int inputAmount = GetRandomNumber();
+            decimal inputAmount = GetRandomFractionalAmount();
 
 
 
@@ -288,7 +288,7 @@ namespace FlutterWave.Core.Tests.Unit.Services.Foundations.Transfers
             // given
             string inputDestinationCurrency = GetRandomString();
             string inputSourceCurrency = GetRandomString();
-            int inputAmount = GetRandomNumber();
+            decimal inputAmount = GetRandomFractionalAmount();
 
 
             var serviceException = new Exception();

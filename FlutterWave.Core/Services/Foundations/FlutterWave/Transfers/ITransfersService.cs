@@ -8,7 +8,7 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.TransfersService
         ValueTask<AllTransfers> GetAllTransfersAsync();
 
         ValueTask<TransferRates> GetTransferRatesAsync(
-            string destinationCurrency, int amount, string sourceCurrency);
+            string destinationCurrency, decimal amount, string sourceCurrency);
 
         ValueTask<TransferFees> GetAllTransferFeesAsync(
             int amount);

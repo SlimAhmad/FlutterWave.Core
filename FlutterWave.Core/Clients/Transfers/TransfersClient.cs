@@ -240,7 +240,7 @@ namespace FlutterWave.Core.Clients.Transfer
             }
         }
 
-        public async ValueTask<TransferRates> RetrieveTransferRatesAsync(string destinationCurrency, int amount, string sourceCurrency)
+        public async ValueTask<TransferRates> RetrieveTransferRatesAsync(string destinationCurrency, decimal amount, string sourceCurrency)
         {
             try
             {

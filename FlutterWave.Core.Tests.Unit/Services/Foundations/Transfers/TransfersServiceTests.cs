@@ -78,6 +78,9 @@ namespace FlutterWave.Core.Tests.Unit.Services.Foundations.Transfers
         private static int GetRandomNumber() =>
             new IntRange(min: 2, max: 10).GetValue();
 
+        private static decimal GetRandomFractionalAmount() =>
+            GetRandomNumber() + (new IntRange(min: 1, max: 99).GetValue() / 100m);
+
         private static string[] CreateRandomStringArray() =>
           new Filler<string[]>().Create();
         private static object CreateRandomObject() =>

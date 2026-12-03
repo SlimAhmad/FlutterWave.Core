@@ -42,7 +42,7 @@ namespace FlutterWave.Core.Tests.Unit.Services.Foundations.Transfers
 
             this.flutterWaveBrokerMock.Verify(broker =>
                 broker.GetTransferRatesAsync(
-                    It.IsAny<string>(), It.IsAny<int>(), It.IsAny<string>()),
+                    It.IsAny<string>(), It.IsAny<decimal>(), It.IsAny<string>()),
                         Times.Never);
 
             this.flutterWaveBrokerMock.VerifyNoOtherCalls();

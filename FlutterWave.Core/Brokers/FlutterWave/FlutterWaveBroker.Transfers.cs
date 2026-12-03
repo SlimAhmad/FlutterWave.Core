@@ -12,10 +12,10 @@ namespace FlutterWave.Core
         }
 
         public async ValueTask<ExternalTransferRatesResponse> GetTransferRatesAsync(
-            string destinationCurrency, int amount, string sourceCurrency)
+            string destinationCurrency, decimal amount, string sourceCurrency)
         {
             return await GetAsync<ExternalTransferRatesResponse>(
-            relativeUrl: $"v3/transfers/rates?amount={amount}&destination_currency={destinationCurrency}&source_currency={sourceCurrency}");
+            relativeUrl: $"v3/transfers/rates?amount={(int)amount}&destination_currency={destinationCurrency}&source_currency={sourceCurrency}");
         }
 
         public async ValueTask<ExternalTransferFeesResponse> GetAllTransferFeesAsync(

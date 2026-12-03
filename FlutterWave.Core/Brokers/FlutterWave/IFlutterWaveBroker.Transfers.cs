@@ -8,7 +8,7 @@ namespace FlutterWave.Core
         ValueTask<ExternalAllTransfersResponse> GetAllTransfersAsync();
 
         ValueTask<ExternalTransferRatesResponse> GetTransferRatesAsync(
-            string destinationCurrency, int amount, string sourceCurrency);
+            string destinationCurrency, decimal amount, string sourceCurrency);
 
         ValueTask<ExternalTransferFeesResponse> GetAllTransferFeesAsync(
             int amount);

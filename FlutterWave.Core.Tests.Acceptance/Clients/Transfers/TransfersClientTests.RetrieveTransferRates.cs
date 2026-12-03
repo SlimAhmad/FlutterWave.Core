@@ -2,6 +2,7 @@
 
 
 
+using System.Globalization;
 using FluentAssertions;
 using FlutterWave.Core.Models.Services.Foundations.ExternalFlutterWave.ExternalTransfers;
 using FlutterWave.Core.Models.Services.Foundations.FlutterWave.Transfers;
@@ -24,9 +25,8 @@ namespace FlutterWave.Core.Tests.Acceptance.Clients.TransfersClient
             string randomDestinationCurrency = randomString2;
             string inputDestinationCurrency = randomDestinationCurrency;
 
-            int randomNumber = GetRandomNumber();
-            int randomAmount = randomNumber;
-            int inputAmount = randomAmount;
+            decimal randomAmount = GetRandomFractionalAmount();
+            decimal inputAmount = randomAmount;
 
             ExternalTransferRatesResponse randomExternalTransferRatesResponse =
                 CreateExternalTransferRatesResponseResult();
@@ -41,7 +41,7 @@ namespace FlutterWave.Core.Tests.Acceptance.Clients.TransfersClient
                 Request.Create()
                 .UsingGet()
                     .WithPath($"/v3/transfers/rates")
-                    .WithParam("amount", inputAmount.ToString())
+                    .WithParam("amount", inputAmount.ToString(CultureInfo.InvariantCulture))
                     .WithParam("destination_currency", inputDestinationCurrency)
                     .WithParam("source_currency", inputCurrency)
                     .WithHeader("Authorization", $"Bearer {this.apiKey}"))
