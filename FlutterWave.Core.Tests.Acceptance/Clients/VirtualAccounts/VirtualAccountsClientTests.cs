@@ -82,7 +82,8 @@ namespace FlutterWave.Core.Tests.Acceptance.Clients.VirtualAccountsClient
                 FirstName = virtualAccounts.Request.FirstName,
                 LastName = virtualAccounts.Request.LastName,
                 Narration = virtualAccounts.Request.Narration,
-                PhoneNumber = virtualAccounts.Request.PhoneNumber
+                PhoneNumber = virtualAccounts.Request.PhoneNumber,
+                Currency = virtualAccounts.Request.Currency
 
             };
         }
