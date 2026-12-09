@@ -55,5 +55,48 @@ namespace FlutterWave.Core.Tests.Acceptance.Clients.ChargeClient
             // then
             actualResult.Should().BeEquivalentTo(expectedGhanaMobileMoney);
         }
+
+        [Fact]
+        public async Task ShouldPostGhanaMobileMoneyWithAUserAgentAsync()
+        {
+
+            // given
+            GhanaMobileMoney randomGhanaMobileMoney = CreateRandomGhanaMobileMoneyResult();
+            GhanaMobileMoney inputGhanaMobileMoney = randomGhanaMobileMoney;
+
+            ExternalGhanaMobileMoneyRequest GhanaMobileMoneyRequest =
+                ConvertToChargeRequest(inputGhanaMobileMoney);
+
+            ExternalGhanaMobileMoneyResponse GhanaMobileMoneyResponse =
+                            CreateRandomExternalGhanaMobileMoneyResponseResult();
+
+            GhanaMobileMoney expectedGhanaMobileMoney = inputGhanaMobileMoney.DeepClone();
+            expectedGhanaMobileMoney = ConvertToChargeResponse(expectedGhanaMobileMoney, GhanaMobileMoneyResponse);
+
+            var jsonSerializationSettings = new JsonSerializerSettings();
+            jsonSerializationSettings.DefaultValueHandling = DefaultValueHandling.Ignore;
+
+            this.wireMockServer.Given(
+                Request.Create()
+                .UsingPost()
+                    .WithPath($"/v3/charges")
+                    .WithHeader("Authorization", $"Bearer {this.apiKey}")
+                    .WithHeader("User-Agent", "FlutterWave.Core/*")
+                    .WithHeader("Content-Type", "application/json; charset=utf-8")
+                    .WithParam("type", "mobile_money_ghana")
+                    .WithBody(JsonConvert.SerializeObject(
+                        GhanaMobileMoneyRequest,
+                        jsonSerializationSettings)))
+                .RespondWith(
+                    Response.Create()
+                    .WithBodyAsJson(GhanaMobileMoneyResponse));
+
+            // when
+            GhanaMobileMoney actualResult =
+                await this.flutterWaveClient.Charge.ChargeGhanaMobileMoneyAsync(inputGhanaMobileMoney);
+
+            // then
+            actualResult.Should().BeEquivalentTo(expectedGhanaMobileMoney);
+        }
     }
 }
