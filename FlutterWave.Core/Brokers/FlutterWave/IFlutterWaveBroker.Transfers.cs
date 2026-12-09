@@ -13,6 +13,9 @@ namespace FlutterWave.Core
         ValueTask<ExternalTransferFeesResponse> GetAllTransferFeesAsync(
             int amount);
 
+        ValueTask<ExternalTransferFeesResponse> GetTransferFeesAsync(
+            decimal amount, string currency, string type);
+
         ValueTask<ExternalRetryTransferResponse> GetRetryTransfersAsync(
             int transactionId);
 

@@ -26,6 +26,13 @@ namespace FlutterWave.Core
               relativeUrl: $"v3/transfers/fee?amount={amount}");
         }
 
+        public async ValueTask<ExternalTransferFeesResponse> GetTransferFeesAsync(
+            decimal amount, string currency, string type)
+        {
+            return await GetAsync<ExternalTransferFeesResponse>(
+              relativeUrl: $"v3/transfers/fee?amount={amount.ToString(CultureInfo.InvariantCulture)}&currency={currency}&type={type}");
+        }
+
 
         public async ValueTask<ExternalFetchTransferResponse> GetTransferAsync(
             int transactionId)

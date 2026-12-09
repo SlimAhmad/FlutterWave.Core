@@ -13,6 +13,9 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.TransfersService
         ValueTask<TransferFees> GetAllTransferFeesAsync(
             int amount);
 
+        ValueTask<TransferFees> GetTransferFeesAsync(
+            decimal amount, string currency, string type);
+
         ValueTask<RetryTransfers> GetRetryTransfersAsync(
             int transactionId);
 
