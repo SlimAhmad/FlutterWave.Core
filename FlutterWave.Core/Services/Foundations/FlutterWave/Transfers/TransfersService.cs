@@ -27,7 +27,13 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.TransfersService
         });
 
         public ValueTask<TransferFees> GetTransferFeesAsync(decimal amount, string currency, string type) =>
-            throw new System.NotImplementedException();
+        TryCatch(async () =>
+        {
+            ExternalTransferFeesResponse externalTransferFeesResponse =
+                await flutterWaveBroker.GetTransferFeesAsync(amount, currency, type);
+
+            return ConvertToTransfersResponse(externalTransferFeesResponse);
+        });
 
         public ValueTask<AllTransfers> GetAllTransfersAsync() =>
         TryCatch(async () =>
