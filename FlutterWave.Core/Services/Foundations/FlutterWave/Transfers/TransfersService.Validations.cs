@@ -105,6 +105,12 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.TransfersService
         private static void ValidateTransferFees(int transfer) =>
            Validate((Rule: IsInvalid(transfer), Parameter: nameof(TransferFees)));
 
+        private static void ValidateTransferFees(decimal amount, string currency, string type) =>
+            Validate(
+                (Rule: IsInvalid(amount), Parameter: "Amount"),
+                (Rule: IsInvalid(currency), Parameter: "Currency"),
+                (Rule: IsInvalid(type), Parameter: "Type"));
+
         private static void ValidateFetchBulkTransfer(string transfer) =>
            Validate((Rule: IsInvalid(transfer), Parameter: nameof(FetchBulkTransfers)));
 

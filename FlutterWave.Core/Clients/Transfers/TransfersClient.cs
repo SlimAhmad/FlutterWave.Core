@@ -60,6 +60,51 @@ namespace FlutterWave.Core.Clients.Transfer
             }
         }
 
+        public async ValueTask<TransferFees> RetrieveTransferFeesAsync(decimal amount, string currency, string type)
+        {
+            try
+            {
+                return await transfersService.GetTransferFeesAsync(amount, currency, type);
+            }
+            catch (TransfersValidationException transfersValidationException)
+            {
+                throw new TransfersClientValidationException(
+                    transfersValidationException.InnerException as Xeption);
+            }
+            catch (TransfersDependencyValidationException transfersDependencyValidationException)
+            {
+                var message = transfersDependencyValidationException.InnerException.InnerException.Message;
+
+                if (message != null)
+                {
+                    ExternalErrorResponse errorResponse =
+                        JsonSerializer.Deserialize<ExternalErrorResponse>(message);
+
+                    return new TransferFees
+                    {
+                        Response = new TransferFeesResponse
+                        {
+                            Message = errorResponse.Message,
+                            Status = errorResponse.Status,
+                        }
+                    };
+                }
+
+                throw new TransfersClientValidationException(
+                    transfersDependencyValidationException.InnerException as Xeption);
+            }
+            catch (TransfersDependencyException transfersDependencyException)
+            {
+                throw new TransfersClientDependencyException(
+                    transfersDependencyException.InnerException as Xeption);
+            }
+            catch (TransfersServiceException transfersServiceException)
+            {
+                throw new TransfersClientServiceException(
+                    transfersServiceException.InnerException as Xeption);
+            }
+        }
+
         public async ValueTask<AllTransfers> RetrieveAllTransfersAsync()
         {
             try

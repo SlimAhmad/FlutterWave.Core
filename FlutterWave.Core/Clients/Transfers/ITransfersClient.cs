@@ -16,6 +16,13 @@ namespace FlutterWave.Core.Clients.Transfer
         ValueTask<TransferFees> RetrieveAllTransferFeesAsync(
             int amount);
 
+        /// <summary>
+        /// Quotes FlutterWave's fee for a transfer of the amount in the currency, before sending it.
+        /// The type is "account" (a bank account), "mobilemoney" or "barter".
+        /// </summary>
+        ValueTask<TransferFees> RetrieveTransferFeesAsync(
+            decimal amount, string currency, string type);
+
         ValueTask<RetryTransfers> RetryTransfersAsync(
             int transactionId);
 

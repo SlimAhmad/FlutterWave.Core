@@ -26,6 +26,17 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.TransfersService
             return ConvertToTransfersResponse(externalTransferFeesResponse);
         });
 
+        public ValueTask<TransferFees> GetTransferFeesAsync(decimal amount, string currency, string type) =>
+        TryCatch(async () =>
+        {
+            ValidateTransferFees(amount, currency, type);
+
+            ExternalTransferFeesResponse externalTransferFeesResponse =
+                await flutterWaveBroker.GetTransferFeesAsync(amount, currency, type);
+
+            return ConvertToTransfersResponse(externalTransferFeesResponse);
+        });
+
         public ValueTask<AllTransfers> GetAllTransfersAsync() =>
         TryCatch(async () =>
         {
