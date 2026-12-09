@@ -64,6 +64,13 @@ namespace FlutterWave.Core
                     scheme: "Bearer",
                     parameter: this.flutterWaveConfigurations.ApiKey);
 
+            // HttpClient sends no User-Agent of its own, and FlutterWave's Cloudflare answers an
+            // authenticated charge without one with a "Just a moment..." challenge (403).
+            httpClient.DefaultRequestHeaders.UserAgent.Add(
+                new ProductInfoHeaderValue(
+                    productName: "FlutterWave.Core",
+                    productVersion: typeof(FlutterWaveBroker).Assembly.GetName().Version?.ToString(3) ?? "1.0"));
+
             return httpClient;
         }
 
