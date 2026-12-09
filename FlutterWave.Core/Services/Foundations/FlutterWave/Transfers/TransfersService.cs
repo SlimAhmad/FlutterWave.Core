@@ -29,6 +29,8 @@ namespace FlutterWave.Core.Services.Foundations.FlutterWave.TransfersService
         public ValueTask<TransferFees> GetTransferFeesAsync(decimal amount, string currency, string type) =>
         TryCatch(async () =>
         {
+            ValidateTransferFees(amount, currency, type);
+
             ExternalTransferFeesResponse externalTransferFeesResponse =
                 await flutterWaveBroker.GetTransferFeesAsync(amount, currency, type);
 
